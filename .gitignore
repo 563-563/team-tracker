@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.local
+
+# Internal-only — never publish
+migrations-private/
+*-signed.txt

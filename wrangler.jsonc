@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "team-tracker",
+  "main": "src/api/index.ts",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./dist/web",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "team-tracker",
+      // For local dev any placeholder works (it keys the local sqlite state; bumped
+      // 2026-06-11 for the v2 schema + seed). Before `npm run deploy`, create the
+      // real database with `wrangler d1 create team-tracker` and paste its id here.
+      "database_id": "20260611-0000-4000-8000-000000000002",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Dev-only values. In production set real secrets instead:
+  //   wrangler secret put TEAM_PASSCODE
+  //   wrangler secret put SESSION_SECRET
+  "vars": {
+    "TEAM_PASSCODE": "demo-pass",
+    "SESSION_SECRET": "dev-secret-change-me"
+  }
+}
